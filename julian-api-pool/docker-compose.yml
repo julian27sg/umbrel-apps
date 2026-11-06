@@ -7,7 +7,7 @@ services:
       PROXY_AUTH_WHITELIST: "/v1/*,/healthz,/manifest.webmanifest,/icon.svg,/apple-touch-icon.png,/icon-512.png"
 
   server:
-    image: ghcr.io/julian27sg/api-pool:0.4.7@sha256:7d8be9e8eef223e65ba73589996419214a32a6d40d43af7ba64df436e305932c
+    image: ghcr.io/julian27sg/api-pool:0.4.8@sha256:be4fea27337b28dd8d65289051d95eb11ac456afcfa77d0a9030571a031b60ae
     user: "1000:1000"
     restart: on-failure
     read_only: true
