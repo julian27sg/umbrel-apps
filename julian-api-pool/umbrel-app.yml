@@ -5,7 +5,7 @@ storage:
 name: API Pool
 tagline: One Anthropic API key, routed across your Console organizations by remaining credit
 category: developer
-version: "0.4.6"
+version: "0.4.7"
 port: 8787
 description: >-
   api-pool sits in front of several Anthropic Console organizations and exposes your own client keys.
@@ -35,11 +35,13 @@ repo: https://github.com/julian27sg/umbrel-apps
 support: https://github.com/julian27sg/umbrel-apps/issues
 gallery: []
 releaseNotes: >-
-  Final-review fixes. Non-streaming requests through Cloudflare now keep the real error status when the
-  answer fails before it starts (credit errors switch organization, overloads come back as 529 for the SDK to
-  retry); a failure after the answer started closes the connection so clients retry instead of reading an
-  empty message. Model ids are capped in the pool's own records, organization ids and names no longer reach
-  clients, request-log pages count correctly, and slow filter answers no longer overwrite the current view.
+  Routing fixes after a live incident. A 400 that matches no known pattern is now tried once on the next
+  organization (a rejected request costs nothing): if that one rejects it too, the 400 is passed through as
+  before; if it serves the request, the first organization is probed afterwards and taken out of rotation
+  with Anthropic's message when it rejects a one-token probe as well (daily re-probe, ntfy alert). A
+  concurrency rate limit ("concurrent requests ... exceeded your organization's limit") parks an organization
+  for five seconds at most instead of a minute, so a burst spreads across organizations instead of pushing
+  everything onto the next one.
 dependencies: []
 path: ""
 defaultUsername: ""
