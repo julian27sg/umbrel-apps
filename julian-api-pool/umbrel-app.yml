@@ -5,7 +5,7 @@ storage:
 name: API Pool
 tagline: One Anthropic API key, routed across your Console organizations by remaining credit
 category: developer
-version: "0.4.8"
+version: "0.4.9"
 port: 8787
 description: >-
   api-pool sits in front of several Anthropic Console organizations and exposes your own client keys.
@@ -35,10 +35,9 @@ repo: https://github.com/julian27sg/umbrel-apps
 support: https://github.com/julian27sg/umbrel-apps/issues
 gallery: []
 releaseNotes: >-
-  Follow-ups to 0.4.7. An organization that rejects a request with an unknown 400 is now probed even when no
-  other organization could take the request, so a pool reduced to one broken organization recovers by itself;
-  the reason shown for a disabled organization is the probe's answer. The organization check at startup logs
-  Anthropic's error message when a key is refused, so the startup log says why an organization is unusable.
+  Claude Fable 5.2 and Claude Mythos 5.2 are metered at their own prices ($8 input, $40 output per million
+  tokens, cache reads at 2.5 %, fast mode $16/$80); before, they were booked at the Opus 5.5 fallback rate.
+  The API guide names Fable 5.2 as the most capable model.
 dependencies: []
 path: ""
 defaultUsername: ""
