@@ -5,7 +5,7 @@ storage:
 name: API Pool
 tagline: One Anthropic API key, routed across your Console organizations by remaining credit
 category: developer
-version: "0.5.0"
+version: "0.5.1"
 port: 8787
 description: >-
   api-pool sits in front of several Anthropic Console organizations and exposes your own client keys.
@@ -35,10 +35,10 @@ repo: https://github.com/julian27sg/umbrel-apps
 support: https://github.com/julian27sg/umbrel-apps/issues
 gallery: []
 releaseNotes: >-
-  Claude Fable 5.2 and Claude Mythos 5.2 are metered at their own prices ($8 input, $40 output per million
-  tokens, cache reads at 2.5 %, fast mode $16/$80); before, they were booked at the Opus 5.5 fallback rate.
-  The OpenAI-format model list offers only the four current models (Fable 5.2, Opus 5.5, Sonnet 5.5,
-  Haiku 5.5) and their effort variants; older model ids still work when a client names them.
+  A 400 whose message names the request itself (an effort level or thinking mode the model does not support,
+  a size limit, a request field) is passed straight to the client instead of being tried on a second
+  organization and probing the first. Includes 0.5.0: Fable 5.2 pricing and the model list limited to the
+  four current models.
 dependencies: []
 path: ""
 defaultUsername: ""
