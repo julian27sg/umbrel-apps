@@ -5,7 +5,7 @@ storage:
 name: API Pool
 tagline: One Anthropic API key, routed across your Console organizations by remaining credit
 category: developer
-version: "0.4.9"
+version: "0.5.0"
 port: 8787
 description: >-
   api-pool sits in front of several Anthropic Console organizations and exposes your own client keys.
@@ -37,7 +37,8 @@ gallery: []
 releaseNotes: >-
   Claude Fable 5.2 and Claude Mythos 5.2 are metered at their own prices ($8 input, $40 output per million
   tokens, cache reads at 2.5 %, fast mode $16/$80); before, they were booked at the Opus 5.5 fallback rate.
-  The API guide names Fable 5.2 as the most capable model.
+  The OpenAI-format model list offers only the four current models (Fable 5.2, Opus 5.5, Sonnet 5.5,
+  Haiku 5.5) and their effort variants; older model ids still work when a client names them.
 dependencies: []
 path: ""
 defaultUsername: ""
